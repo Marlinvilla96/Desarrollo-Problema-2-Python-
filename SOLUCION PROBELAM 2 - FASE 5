@@ -1,0 +1,86 @@
+# Nombre: Marlyn Salazar Delgado
+# Curso: Fundamentos de Programación 
+# Grupo: 213022_657
+# Escuela de ciencias básicas tecnología e ingeniería ECBTI
+
+"""
+Problema 2
+
+Se aplica un 15 % de descuento a los productos que:
+  - pertenezcan a la categoría objetivo, y
+  - tengan un precio base mayor al umbral establecido.
+Si no se cumplen ambas condiciones, se mantiene el precio base.
+"""
+
+# ---------------- Constantes de la promoción ----------------
+CATEGORIA_OBJETIVO = "Plato fuerte"
+UMBRAL_PRECIO = 25000          # pesos colombianos
+PORCENTAJE_DESCUENTO = 0.15    # 15 %
+
+# ---------------- Matriz del menú (al menos 6 productos) ----------------
+menu = [
+    ["Bandeja paisa",     "Plato fuerte", 32000],
+    ["Churrasco",         "Plato fuerte", 38000],
+    ["Arroz con pollo",   "Plato fuerte", 22000],
+    ["Sopa de ajiaco",    "Entrada",      18000],
+    ["Empanadas x3",      "Entrada",       9000],
+    ["Limonada de coco",  "Bebida",        8500],
+    ["Jugo natural",      "Bebida",        6000],
+    ["Torta de chocolate", "Postre",       12000],
+]
+
+
+def calcular_precio_final(categoria, precio_base):
+    """Devuelve el precio final del producto aplicando la promoción
+    solo si cumple las dos condiciones; si no, devuelve el precio base."""
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        precio_final = precio_base - (precio_base * PORCENTAJE_DESCUENTO)
+    else:
+        precio_final = precio_base
+    return precio_final
+
+
+def formato_pesos(valor):
+    """Da formato de moneda al valor, por ejemplo 32000 -> $32.000"""
+    return "$" + f"{valor:,.0f}".replace(",", ".")
+
+
+def mostrar_informe(matriz):
+    """Recorre la matriz y muestra nombre, precio base y precio final."""
+    print("=" * 78)
+    print("        RESTAURANTE - INFORME DE PRECIOS CON PROMOCIÓN")
+    print("=" * 78)
+    print(f"Categoría en promoción: {CATEGORIA_OBJETIVO}")
+    print(f"Condición: precio base mayor a {formato_pesos(UMBRAL_PRECIO)}"
+          f" -> {int(PORCENTAJE_DESCUENTO * 100)} % de descuento")
+    print("-" * 78)
+    print(f"{'Producto':<20}{'Categoría':<15}{'Precio base':>13}"
+          f"{'Precio final':>14}  {'Promoción':<10}")
+    print("-" * 78)
+
+    productos_con_descuento = 0
+    for fila in matriz:
+        nombre = fila[0]
+        categoria = fila[1]
+        precio_base = fila[2]
+
+        precio_final = calcular_precio_final(categoria, precio_base)
+
+        if precio_final < precio_base:
+            estado = "Aplicada"
+            productos_con_descuento = productos_con_descuento + 1
+        else:
+            estado = "No aplica"
+
+        print(f"{nombre:<20}{categoria:<15}{formato_pesos(precio_base):>13}"
+              f"{formato_pesos(precio_final):>14}  {estado:<10}")
+
+    print("-" * 78)
+    print(f"Total de productos en el menú: {len(matriz)}")
+    print(f"Productos con promoción aplicada: {productos_con_descuento}")
+    print("=" * 78)
+
+
+# ---------------- Programa principal ----------------
+if __name__ == "__main__":
+    mostrar_informe(menu)
